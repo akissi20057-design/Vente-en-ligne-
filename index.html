@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Josué Shopify - Votre destination mode</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #111111;
+            --secondary: #ffffff;
+            --accent: #ff5a1f;
+            --accent-light: #ffeae3;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray-light: #f5f5f5;
+            --gray: #757575;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--primary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .admin-contact {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .admin-contact:hover {
+            background: #e04a17;
+            transform: translateY(-2px);
+        }
+
+        .nav-desktop {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-desktop a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-desktop a:hover, .nav-desktop a.active {
+            color: var(--accent);
+            background: rgba(255, 90, 31, 0.1);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .cart-btn {
+            position: relative;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-top: auto;
+        }
+
+        .add-to-cart:hover {
+            background: var(--accent);
+        }
+
+        /* Cart Section */
+        .cart-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1.5rem;
+            border-radius: 15px;
+            background: var(--gray-light);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .cart-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow);
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 1.5rem;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: var(--accent);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: white;
+        }
+
+        .quantity-btn:hover {
+            background: #e04a17;
+            transform: scale(1.1);
+        }
+
+        .quantity-number {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .cart-item-remove:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .cart-summary {
+            background: var(--accent-light);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .summary-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-top: 2px solid var(--accent);
+            padding-top: 1rem;
+            margin-top: 1rem;
+            color: var(--accent);
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            border: 2px solid var(--gray-light);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .payment-method:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .payment-method.selected {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            box-shadow: var(--shadow);
+        }
+
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .payment-form {
+            display: none;
+            background: var(--gray-light);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 1rem;
+        }
+
+        .payment-form.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--secondary);
+            padding: 1.2rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #e04a17;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn:disabled {
+            background-color: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: modalAppear 0.5s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal h2 {
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .modal p {
+            margin-bottom: 2rem;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Empty State */
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray);
+        }
+
+        .empty-cart i {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gray-light);
+        }
+
+        .empty-cart h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gray);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            z-index: 3000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+        }
+
+        .admin-info {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-desktop {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cart-item-image {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">JOSUÉ<span>SHOP</span></a>
+            
+            <nav class="nav-desktop">
+                <a href="#products" class="active">Produits</a>
+                <a href="#cart-section">Panier</a>
+                <a href="#nouveautes">Nouveautés</a>
+            </nav>
+            
+            <div class="nav-icons">
+                <a href="#cart-section" class="cart-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+                <a href="https://wa.me/2250546446706" class="admin-contact" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Admin
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1 class="page-title">🛍️ BOUTIQUE JOSUÉ SHOP</h1>
+
+        <!-- Products Section -->
+        <section id="products">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2rem;">NOS PRODUITS</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Produits chargés dynamiquement -->
+            </div>
+        </section>
+
+        <!-- Cart Section -->
+        <section class="cart-section" id="cart-section">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2rem;">🛒 VOTRE PANIER</h2>
+            
+            <div class="cart-items" id="cart-items">
+                <div class="empty-cart" id="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Votre panier est vide</h3>
+                    <p>Ajoutez des articles pour commencer vos achats</p>
+                </div>
+            </div>
+
+            <div class="cart-summary" id="cart-summary" style="display: none;">
+                <div class="summary-row">
+                    <span>Sous-total:</span>
+                    <span id="subtotal">0 FCFA</span>
+                </div>
+                <div class="summary-row">
+                    <span>Livraison:</span>
+                    <span id="shipping">2 000 FCFA</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total:</span>
+                    <span id="total">0 FCFA</span>
+                </div>
+                
+                <button class="btn btn-full" id="validate-cart" style="margin-top: 2rem;">
+                    <i class="fas fa-lock"></i> VALIDER LE PANIER - <span id="total-amount">0 FCFA</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Payment Section -->
+        <section class="payment-section" id="payment-section" style="display: none;">
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 2rem;">💳 PAIEMENT SÉCURISÉ</h2>
+            
+            <div class="payment-methods">
+                <div class="payment-method selected" data-method="paytech">
+                    <div class="payment-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>PayTech</h3>
+                    <p>Solution de paiement</p>
+                    <small>Sécurisé et fiable</small>
+                </div>
+            </div>
+
+            <!-- Formulaire PayTech -->
+            <form class="payment-form active" id="paytech-form">
+                <div class="form-group">
+                    <label for="customer-name">Votre nom complet</label>
+                    <input type="text" id="customer-name" placeholder="John Doe" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-email">Votre email</label>
+                    <input type="email" id="customer-email" placeholder="votre@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-phone">Numéro de téléphone</label>
+                    <input type="tel" id="customer-phone" placeholder="+225 07 12 34 56 78" required>
+                </div>
+
+                <button type="submit" class="btn btn-success btn-full">
+                    <i class="fas fa-check-circle"></i> PAIER AVEC PAYTECH
+                </button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>JOSUÉ SHOP</h3>
+                <p>Votre destination shopping premium. Qualité, style et élégance réunis.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>INFORMATIONS</h3>
+                <ul>
+                    <li><a href="#">Livraison</a></li>
+                    <li><a href="#">Retours</a></li>
+                    <li><a href="#">Paiement sécurisé</a></li>
+                    <li><a href="#">Guide des tailles</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>CONTACT</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Abidjan, Côte d'Ivoire</li>
+                    <li><i class="fas fa-phone"></i> +225 05 46 44 67 06</li>
+                    <li><i class="fas fa-envelope"></i> contact@josueshop.com</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="admin-info">
+            <h4>👑 Créé avec passion par Josué Aizane</h4>
+            <p>Développeur Web & Entrepreneur Ivoirien</p>
+            <p>Contact WhatsApp: <strong>+225 05 46 44 67 06</strong></p>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2024 Josué Shopify. Tous droits réservés. | Site créé par un Ivoirien 🇨🇮</p>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div class="notification" id="notification" style="display: none;"></div>
+
+    <script>
+        // Configuration PayTech
+        const PAYTECH_API_KEY = '33055ef032abe3a8961037592c7b593283f1e3f60b3df1481f018f6d4e814052';
+        const PAYTECH_API_SECRET = 'c564fdb51a67888b029d84d208767f826bdda7ac35dbebb0b86777eae4479b59';
+
+        // État de l'application
+        let cart = JSON.parse(localStorage.getItem('josue_shop_cart')) || [];
+
+        // Données des produits
+        const products = [
+            {
+                id: 1,
+                name: "Air Max 270",
+                description: "Chaussures de running confortables avec amorti maximal",
+                price: 65000,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+                category: "chaussures"
+            },
+            {
+                id: 2,
+                name: "Jordan 1 Retro",
+                description: "Chaussures de basketball iconiques avec style rétro",
+                price: 89000,
+                image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500",
+                category: "chaussures"
+            },
+            {
+                id: 3,
+                name: "Hoodie Jordan",
+                description: "Sweat à capuche premium, chaud et confortable",
+                price: 35000,
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500",
+                category: "vetements"
+            },
+            {
+                id: 4,
+                name: "Sac à dos Sport",
+                description: "Pour l'entraînement avec compartiments multiples",
+                price: 45000,
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",
+                category: "accessoires"
+            },
+            {
+                id: 5,
+                name: "Ballon de Football",
+                description: "Ballon de match officiel taille 5",
+                price: 25000,
+                image: "https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=500",
+                category: "equipement"
+            },
+            {
+                id: 6,
+                name: "T-shirt Sportswear",
+                description: "T-shirt confortable 100% coton pour un style décontracté",
+                price: 15000,
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
+                category: "vetements"
+            }
+        ];
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            setupEventListeners();
+            updateCartDisplay();
+        });
+
+        // Charger les produits
+        function loadProducts() {
+            const productsGrid = document.getElementById('products-grid');
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">${formatPrice(product.price)} FCFA</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            <i class="fas fa-shopping-cart"></i> Ajouter au panier
+                        </button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Configuration des événements
+        function setupEventListeners() {
+            // Validation du panier
+            document.getElementById('validate-cart').addEventListener('click', validateCart);
+
+            // Formulaire PayTech
+            document.getElementById('paytech-form').addEventListener('submit', processPayTechPayment);
+
+            // Navigation
+            document.querySelectorAll('.nav-desktop a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href');
+                    
+                    // Mettre à jour l'état actif
+                    document.querySelectorAll('.nav-desktop a').forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Scroll vers la section
+                    document.querySelector(target).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+
+        // Ajouter au panier
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            saveCart();
+            updateCartDisplay();
+            showNotification('Produit ajouté au panier !');
+        }
+
+        // Mettre à jour l'affichage du panier
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cart-items');
+            const emptyCart = document.getElementById('empty-cart');
+            const cartSummary = document.getElementById('cart-summary');
+            const cartCount = document.getElementById('cart-count');
+            const paymentSection = document.getElementById('payment-section');
+
+            // Mettre à jour le compteur
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartSummary.style.display = 'none';
+                paymentSection.style.display = 'none';
+                return;
+            }
+
+            emptyCart.style.display = 'none';
+            cartSummary.style.display = 'block';
+
+            // Afficher les articles du panier
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${formatPrice(item.price)} FCFA</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="quantity-number">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="cart-item-remove" onclick="removeFromCart(${item.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+
+            // Mettre à jour les totaux
+            updateCartTotals();
+        }
+
+        // Mettre à jour les quantités
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    saveCart();
+                    updateCartDisplay();
+                }
+            }
+        }
+
+        // Supprimer un article
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCartDisplay();
+            showNotification('Article supprimé du panier');
+        }
+
+        // Mettre à jour les totaux
+        function updateCartTotals() {
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = 2000;
+            const total = subtotal + shipping;
+
+            document.getElementById('subtotal').textContent = formatPrice(subtotal) + ' FCFA';
+            document.getElementById('total').textContent = formatPrice(total) + ' FCFA';
+            document.getElementById('total-amount').textContent = formatPrice(total) + ' FCFA';
+        }
+
+        // Valider le panier
+        function validateCart() {
+            if (cart.length === 0) {
+                showNotification('Votre panier est vide', 'error');
+                return;
+            }
+
+            document.getElementById('payment-section').style.display = 'block';
+            document.getElementById('payment-section').scrollIntoView({ behavior: 'smooth' });
+            showNotification('Panier validé ! Remplissez vos informations pour payer');
+        }
+
+        // Traitement paiement PayTech
+        async function processPayTechPayment(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('customer-name').value;
+            const email = document.getElementById('customer-email').value;
+            const phone = document.getElementById('customer-phone').value;
+            
+            if (!name || !email || !phone) {
+                showNotification('Veuillez remplir tous les champs', 'error');
+                return;
+            }
+
+            // Calculer le total
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const shipping = 2000;
+            const total = subtotal + shipping;
+
+            // Préparer les données pour PayTech
+            const payload = {
+                item_name: "Paiement Josue Store",
+                item_price: total,
+                currency: "XOF",
+                ref_command: "CMD" + Date.now(),
+                env: "test", // change to "prod" for production
+                command_name: "Commande Josue",
+                ipn_url: "https://yourwebsite.com/ipn",
+                success_url: "https://yourwebsite.com/success",
+                cancel_url: "https://yourwebsite.com/cancel",
+                custom_field: "JosueClient",
+                firstname: name,
+                email: email
+            };
+
+            try {
+                showNotification('Connexion à PayTech...');
+
+                const response = await fetch("https://paytech.sn/api/payment/request-payment", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "API_KEY": PAYTECH_API_KEY,
+                        "API_SECRET": PAYTECH_API_SECRET
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                
+                if (data && data.redirect_url) {
+                    showNotification('Redirection vers PayTech...');
+                    // Redirection vers la page de paiement PayTech
+                    window.location.href = data.redirect_url;
+                } else {
+                    showNotification('Erreur de paiement. Vérifiez les informations.', 'error');
+                    console.log('Erreur PayTech:', data);
+                }
+            } catch (error) {
+                showNotification('Une erreur s\'est produite lors du paiement', 'error');
+                console.error('Erreur:', error);
+            }
+        }
+
+        // Sauvegarder le panier
+        function saveCart() {
+            localStorage.setItem('josue_shop_cart', JSON.stringify(cart));
+        }
+
+        // Formater le prix
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+
+        // Afficher une notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.background = type === 'error' ? 'var(--danger)' : 'var(--success)';
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 4000);
+        }
+
+        // Exposer les fonctions globales
+        window.addToCart = addToCart;
+        window.updateQuantity = updateQuantity;
+        window.removeFromCart = removeFromCart;
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
